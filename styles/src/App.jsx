@@ -1,5 +1,7 @@
+import SwissTemplate from '../swiss/SwissTemplate.jsx'
+
 function App() {
-  return null
+  return <SwissTemplate />
 }
 
 export default App
