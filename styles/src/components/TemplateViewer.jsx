@@ -12,21 +12,24 @@ import {
 } from './Icons.jsx'
 
 const VIEWPORTS = [
-  { id: 'desktop', label: 'Desktop', Icon: DesktopIcon },
+  { id: 'full', label: 'Full', Icon: DesktopIcon },
   { id: 'tablet', label: 'Tablet', Icon: TabletIcon },
   { id: 'mobile', label: 'Mobile', Icon: MobileIcon },
 ]
 
 export function TemplateViewer({
+  templates,
   template,
-  total,
+  onSelectTemplate,
   onClose,
   onPrevious,
   onNext,
 }) {
-  const [viewport, setViewport] = useState('desktop')
+  const [viewport, setViewport] = useState('full')
   const [showSpecs, setShowSpecs] = useState(false)
   const [copiedKey, setCopiedKey] = useState('')
+
+  const total = templates.length
 
   useEffect(() => {
     document.body.classList.add('viewer-open')
@@ -76,30 +79,45 @@ export function TemplateViewer({
         <div className="viewer-left">
           <button type="button" className="viewer-back" onClick={onClose}>
             <ArrowLeftIcon size={14} />
-            Index
+            Back
           </button>
-          <div className="viewer-title-wrap">
-            <span className="viewer-index">{template.index}</span>
-            <h2 className="viewer-title">{template.name}</h2>
-          </div>
         </div>
 
-        <div className="viewer-devices" role="group" aria-label="Viewport width">
-          {VIEWPORTS.map(({ id, label, Icon }) => (
-            <button
-              key={id}
-              type="button"
-              className={`device-btn ${viewport === id ? 'is-active' : ''}`}
-              onClick={() => setViewport(id)}
-              aria-pressed={viewport === id}
-            >
-              <Icon size={13} />
-              <span>{label}</span>
-            </button>
-          ))}
-        </div>
+        <nav className="viewer-switcher" aria-label="Switch template">
+          {templates.map((item) => {
+            const isActive = item.id === template.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`switcher-tab ${isActive ? 'is-active' : ''}`}
+                onClick={() => onSelectTemplate(item)}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <span className="switcher-tab-idx">{item.index}</span>
+                <span>{item.name}</span>
+              </button>
+            )
+          })}
+        </nav>
 
         <div className="viewer-right">
+          <div className="viewer-devices" role="group" aria-label="Viewport width">
+            {VIEWPORTS.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                className={`device-btn ${viewport === id ? 'is-active' : ''}`}
+                onClick={() => setViewport(id)}
+                aria-pressed={viewport === id}
+                title={`${label} viewport`}
+              >
+                <Icon size={13} />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+
           {total > 1 ? (
             <>
               <button
@@ -107,6 +125,7 @@ export function TemplateViewer({
                 className="viewer-step-btn"
                 onClick={onPrevious}
                 aria-label="Previous template"
+                title="Previous template (←)"
               >
                 <ArrowLeftIcon size={14} />
               </button>
@@ -115,6 +134,7 @@ export function TemplateViewer({
                 className="viewer-step-btn"
                 onClick={onNext}
                 aria-label="Next template"
+                title="Next template (→)"
               >
                 <ArrowRightIcon size={14} />
               </button>
@@ -135,6 +155,7 @@ export function TemplateViewer({
             className="viewer-step-btn"
             onClick={onClose}
             aria-label="Close preview"
+            title="Close (Esc)"
           >
             <CloseIcon size={14} />
           </button>
@@ -142,7 +163,7 @@ export function TemplateViewer({
       </div>
 
       <div className="viewer-body">
-        <div className="viewer-stage">
+        <div className={`viewer-stage ${viewport !== 'full' ? 'is-framed' : ''}`}>
           <div className={`viewer-frame is-${viewport}`}>
             <div className="viewer-canvas">
               {PreviewComponent ? <PreviewComponent /> : null}
@@ -201,7 +222,7 @@ export function TemplateViewer({
             </div>
 
             <div className="spec-block">
-              <h3>Rules</h3>
+              <h3>Style Notes</h3>
               <ul className="spec-notes">
                 {template.styleNotes.map((note) => (
                   <li key={note}>{note}</li>

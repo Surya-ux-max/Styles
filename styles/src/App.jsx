@@ -5,6 +5,7 @@ import { Hero } from './components/Hero.jsx'
 import { TemplateGrid } from './components/TemplateGrid.jsx'
 import { TemplateViewer } from './components/TemplateViewer.jsx'
 import { Footer } from './components/Footer.jsx'
+import { GridViewIcon, ListViewIcon, SearchIcon } from './components/Icons.jsx'
 import './styles/landing.css'
 import './styles/viewer.css'
 
@@ -17,6 +18,8 @@ function readTemplateIdFromHash() {
 
 function App() {
   const [selectedId, setSelectedId] = useState(() => readTemplateIdFromHash())
+  const [viewMode, setViewMode] = useState('grid')
+  const [searchQuery, setSearchQuery] = useState('')
 
   useEffect(() => {
     const syncFromHash = () => setSelectedId(readTemplateIdFromHash())
@@ -33,6 +36,18 @@ function App() {
     setSelectedId(null)
     window.history.replaceState(null, '', window.location.pathname + window.location.search)
   }, [])
+
+  const filteredTemplates = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return TEMPLATES
+    return TEMPLATES.filter(
+      (item) =>
+        item.name.toLowerCase().includes(q) ||
+        item.discipline.toLowerCase().includes(q) ||
+        item.tagline.toLowerCase().includes(q) ||
+        item.typography.toLowerCase().includes(q),
+    )
+  }, [searchQuery])
 
   const selectedIndex = useMemo(
     () => TEMPLATES.findIndex((item) => item.id === selectedId),
@@ -60,16 +75,55 @@ function App() {
         <Hero />
 
         <section className="templates-section" id="templates">
-          <div className="section-header">
-            <h2 className="section-title">Available Templates</h2>
-            <span className="section-count">
-              {TEMPLATES.length} {TEMPLATES.length === 1 ? 'template' : 'templates'}
-            </span>
+          <div className="section-toolbar">
+            <div className="section-heading-group">
+              <h2 className="section-title">Available Templates</h2>
+              <span className="section-count">
+                {filteredTemplates.length} of {TEMPLATES.length}
+              </span>
+            </div>
+
+            <div className="toolbar-controls">
+              <label className="search-box" aria-label="Search templates">
+                <span className="search-box-icon">
+                  <SearchIcon size={14} />
+                </span>
+                <input
+                  type="search"
+                  placeholder="Search styles…"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                />
+              </label>
+
+              <div className="view-toggle" role="group" aria-label="Template view mode">
+                <button
+                  type="button"
+                  className={`view-toggle-btn ${viewMode === 'grid' ? 'is-active' : ''}`}
+                  onClick={() => setViewMode('grid')}
+                  aria-pressed={viewMode === 'grid'}
+                >
+                  <GridViewIcon size={13} />
+                  <span>Grid</span>
+                </button>
+                <button
+                  type="button"
+                  className={`view-toggle-btn ${viewMode === 'list' ? 'is-active' : ''}`}
+                  onClick={() => setViewMode('list')}
+                  aria-pressed={viewMode === 'list'}
+                >
+                  <ListViewIcon size={13} />
+                  <span>List</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <TemplateGrid
-            templates={TEMPLATES}
+            templates={filteredTemplates}
+            viewMode={viewMode}
             onSelect={openTemplate}
+            onResetSearch={() => setSearchQuery('')}
           />
         </section>
       </main>
@@ -78,8 +132,9 @@ function App() {
 
       {selectedTemplate ? (
         <TemplateViewer
+          templates={TEMPLATES}
           template={selectedTemplate}
-          total={TEMPLATES.length}
+          onSelectTemplate={openTemplate}
           onClose={closeViewer}
           onPrevious={handlePrevious}
           onNext={handleNext}
