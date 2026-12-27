@@ -1,4 +1,8 @@
 .viewer-backdrop {
+  --surface: #f4f4f5;
+  --bg: #ffffff;
+  --rule: #111111;
+  --rule-light: #e4e4e7;
   position: fixed;
   inset: 0;
   z-index: 100;

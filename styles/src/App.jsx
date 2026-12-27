@@ -4,7 +4,6 @@ import { Header } from './components/Header.jsx'
 import { Hero } from './components/Hero.jsx'
 import { TemplateGrid } from './components/TemplateGrid.jsx'
 import { TemplateViewer } from './components/TemplateViewer.jsx'
-import { Principles } from './components/Principles.jsx'
 import { Footer } from './components/Footer.jsx'
 import './styles/landing.css'
 import './styles/viewer.css'
@@ -53,35 +52,26 @@ function App() {
     openTemplate(TEMPLATES[nextIdx])
   }, [selectedIndex, openTemplate])
 
-  const countLabel = String(TEMPLATES.length).padStart(2, '0')
-
   return (
-    <>
+    <div className="page-shell">
       <Header totalCount={TEMPLATES.length} />
 
       <main>
-        <Hero
-          totalCount={TEMPLATES.length}
-          onOpenFirst={() => openTemplate(TEMPLATES[0])}
-        />
+        <Hero />
 
-        <section className="index-section" id="index">
-          <div className="index-inner">
-            <div className="section-bar">
-              <span className="section-label">Available Templates</span>
-              <span className="section-count">
-                {countLabel} {TEMPLATES.length === 1 ? 'Entry' : 'Entries'}
-              </span>
-            </div>
-
-            <TemplateGrid
-              templates={TEMPLATES}
-              onSelect={openTemplate}
-            />
+        <section className="templates-section" id="templates">
+          <div className="section-header">
+            <h2 className="section-title">Available Templates</h2>
+            <span className="section-count">
+              {TEMPLATES.length} {TEMPLATES.length === 1 ? 'template' : 'templates'}
+            </span>
           </div>
-        </section>
 
-        <Principles />
+          <TemplateGrid
+            templates={TEMPLATES}
+            onSelect={openTemplate}
+          />
+        </section>
       </main>
 
       <Footer totalCount={TEMPLATES.length} />
@@ -95,7 +85,7 @@ function App() {
           onNext={handleNext}
         />
       ) : null}
-    </>
+    </div>
   )
 }
 

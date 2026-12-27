@@ -25,7 +25,7 @@ export function TemplateViewer({
   onNext,
 }) {
   const [viewport, setViewport] = useState('desktop')
-  const [showSpecs, setShowSpecs] = useState(true)
+  const [showSpecs, setShowSpecs] = useState(false)
   const [copiedKey, setCopiedKey] = useState('')
 
   useEffect(() => {
