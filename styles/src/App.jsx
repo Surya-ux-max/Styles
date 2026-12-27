@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CATEGORIES, TEMPLATES } from './data/templates.js'
+import { TEMPLATES } from './data/templates.js'
 import { Header } from './components/Header.jsx'
 import { Hero } from './components/Hero.jsx'
-import { TemplateFilter } from './components/TemplateFilter.jsx'
 import { TemplateGrid } from './components/TemplateGrid.jsx'
 import { TemplateViewer } from './components/TemplateViewer.jsx'
-import { HowItWorks } from './components/HowItWorks.jsx'
+import { Principles } from './components/Principles.jsx'
 import { Footer } from './components/Footer.jsx'
 import './styles/landing.css'
 import './styles/viewer.css'
@@ -18,8 +17,6 @@ function readTemplateIdFromHash() {
 }
 
 function App() {
-  const [activeCategory, setActiveCategory] = useState('All')
-  const [searchQuery, setSearchQuery] = useState('')
   const [selectedId, setSelectedId] = useState(() => readTemplateIdFromHash())
 
   useEffect(() => {
@@ -38,21 +35,6 @@ function App() {
     window.history.replaceState(null, '', window.location.pathname + window.location.search)
   }, [])
 
-  const filteredTemplates = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase()
-    return TEMPLATES.filter((item) => {
-      const matchesCategory = activeCategory === 'All' || item.category === activeCategory
-      if (!matchesCategory) return false
-      if (!query) return true
-      return (
-        item.name.toLowerCase().includes(query) ||
-        item.category.toLowerCase().includes(query) ||
-        item.tagline.toLowerCase().includes(query) ||
-        item.typography.toLowerCase().includes(query)
-      )
-    })
-  }, [activeCategory, searchQuery])
-
   const selectedIndex = useMemo(
     () => TEMPLATES.findIndex((item) => item.id === selectedId),
     [selectedId],
@@ -60,23 +42,18 @@ function App() {
   const selectedTemplate = selectedIndex >= 0 ? TEMPLATES[selectedIndex] : null
 
   const handlePrevious = useCallback(() => {
-    if (selectedIndex < 0) return
+    if (selectedIndex < 0 || TEMPLATES.length < 2) return
     const nextIdx = (selectedIndex - 1 + TEMPLATES.length) % TEMPLATES.length
     openTemplate(TEMPLATES[nextIdx])
   }, [selectedIndex, openTemplate])
 
   const handleNext = useCallback(() => {
-    if (selectedIndex < 0) return
+    if (selectedIndex < 0 || TEMPLATES.length < 2) return
     const nextIdx = (selectedIndex + 1) % TEMPLATES.length
     openTemplate(TEMPLATES[nextIdx])
   }, [selectedIndex, openTemplate])
 
-  const handleResetFilters = () => {
-    setActiveCategory('All')
-    setSearchQuery('')
-  }
-
-  const hasFilters = activeCategory !== 'All' || searchQuery.trim().length > 0
+  const countLabel = String(TEMPLATES.length).padStart(2, '0')
 
   return (
     <>
@@ -85,41 +62,26 @@ function App() {
       <main>
         <Hero
           totalCount={TEMPLATES.length}
-          onPreviewFeatured={() => openTemplate(TEMPLATES[0])}
+          onOpenFirst={() => openTemplate(TEMPLATES[0])}
         />
 
-        <section className="gallery-section" id="templates">
-          <TemplateFilter
-            categories={CATEGORIES}
-            activeCategory={activeCategory}
-            onCategoryChange={setActiveCategory}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-          />
+        <section className="index-section" id="index">
+          <div className="index-inner">
+            <div className="section-bar">
+              <span className="section-label">Available Templates</span>
+              <span className="section-count">
+                {countLabel} {TEMPLATES.length === 1 ? 'Entry' : 'Entries'}
+              </span>
+            </div>
 
-          <div className="results-meta">
-            <span>
-              Showing {filteredTemplates.length} of {TEMPLATES.length} templates
-            </span>
-            {hasFilters ? (
-              <button
-                type="button"
-                className="reset-link"
-                onClick={handleResetFilters}
-              >
-                Reset filters
-              </button>
-            ) : null}
+            <TemplateGrid
+              templates={TEMPLATES}
+              onSelect={openTemplate}
+            />
           </div>
-
-          <TemplateGrid
-            templates={filteredTemplates}
-            onSelect={openTemplate}
-            onResetFilters={handleResetFilters}
-          />
         </section>
 
-        <HowItWorks />
+        <Principles />
       </main>
 
       <Footer totalCount={TEMPLATES.length} />
@@ -127,7 +89,6 @@ function App() {
       {selectedTemplate ? (
         <TemplateViewer
           template={selectedTemplate}
-          index={selectedIndex}
           total={TEMPLATES.length}
           onClose={closeViewer}
           onPrevious={handlePrevious}

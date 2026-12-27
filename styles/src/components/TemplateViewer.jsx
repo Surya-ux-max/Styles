@@ -8,7 +8,6 @@ import {
   CopyIcon,
   DesktopIcon,
   MobileIcon,
-  SlidersIcon,
   TabletIcon,
 } from './Icons.jsx'
 
@@ -20,7 +19,6 @@ const VIEWPORTS = [
 
 export function TemplateViewer({
   template,
-  index,
   total,
   onClose,
   onPrevious,
@@ -36,9 +34,9 @@ export function TemplateViewer({
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose()
-      } else if (event.key === 'ArrowLeft') {
+      } else if (total > 1 && event.key === 'ArrowLeft') {
         onPrevious()
-      } else if (event.key === 'ArrowRight') {
+      } else if (total > 1 && event.key === 'ArrowRight') {
         onNext()
       }
     }
@@ -48,11 +46,11 @@ export function TemplateViewer({
       document.body.classList.remove('viewer-open')
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [onClose, onPrevious, onNext])
+  }, [onClose, onPrevious, onNext, total])
 
   useEffect(() => {
     if (!copiedKey) return undefined
-    const timer = window.setTimeout(() => setCopiedKey(''), 1600)
+    const timer = window.setTimeout(() => setCopiedKey(''), 1500)
     return () => window.clearTimeout(timer)
   }, [copiedKey])
 
@@ -77,16 +75,16 @@ export function TemplateViewer({
       <div className="viewer-bar">
         <div className="viewer-left">
           <button type="button" className="viewer-back" onClick={onClose}>
-            <ArrowLeftIcon size={15} />
-            Back
+            <ArrowLeftIcon size={14} />
+            Index
           </button>
           <div className="viewer-title-wrap">
+            <span className="viewer-index">{template.index}</span>
             <h2 className="viewer-title">{template.name}</h2>
-            <span className="card-category">{template.category}</span>
           </div>
         </div>
 
-        <div className="viewer-devices" role="group" aria-label="Preview viewport size">
+        <div className="viewer-devices" role="group" aria-label="Viewport width">
           {VIEWPORTS.map(({ id, label, Icon }) => (
             <button
               key={id}
@@ -95,50 +93,50 @@ export function TemplateViewer({
               onClick={() => setViewport(id)}
               aria-pressed={viewport === id}
             >
-              <Icon size={14} />
+              <Icon size={13} />
               <span>{label}</span>
             </button>
           ))}
         </div>
 
         <div className="viewer-right">
-          <span className="viewer-counter">
-            {index + 1} / {total}
-          </span>
-          <div className="viewer-nav-group">
-            <button
-              type="button"
-              className="viewer-step-btn"
-              onClick={onPrevious}
-              aria-label="Previous template"
-            >
-              <ArrowLeftIcon size={15} />
-            </button>
-            <button
-              type="button"
-              className="viewer-step-btn"
-              onClick={onNext}
-              aria-label="Next template"
-            >
-              <ArrowRightIcon size={15} />
-            </button>
-          </div>
+          {total > 1 ? (
+            <>
+              <button
+                type="button"
+                className="viewer-step-btn"
+                onClick={onPrevious}
+                aria-label="Previous template"
+              >
+                <ArrowLeftIcon size={14} />
+              </button>
+              <button
+                type="button"
+                className="viewer-step-btn"
+                onClick={onNext}
+                aria-label="Next template"
+              >
+                <ArrowRightIcon size={14} />
+              </button>
+            </>
+          ) : null}
+
           <button
             type="button"
-            className={`viewer-icon-btn ${showSpecs ? 'is-active' : ''}`}
+            className={`viewer-toggle-btn ${showSpecs ? 'is-active' : ''}`}
             onClick={() => setShowSpecs((open) => !open)}
             aria-pressed={showSpecs}
           >
-            <SlidersIcon size={14} />
-            <span>Specs</span>
+            Specs
           </button>
+
           <button
             type="button"
             className="viewer-step-btn"
             onClick={onClose}
             aria-label="Close preview"
           >
-            <CloseIcon size={16} />
+            <CloseIcon size={14} />
           </button>
         </div>
       </div>
@@ -146,15 +144,6 @@ export function TemplateViewer({
       <div className="viewer-body">
         <div className="viewer-stage">
           <div className={`viewer-frame is-${viewport}`}>
-            <div className="viewer-browser-chrome">
-              <div className="viewer-traffic" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <span>styles.local/{template.id}</span>
-              <span>{viewport}</span>
-            </div>
             <div className="viewer-canvas">
               {PreviewComponent ? <PreviewComponent /> : null}
             </div>
@@ -168,13 +157,13 @@ export function TemplateViewer({
               <p>{template.description}</p>
             </div>
 
-            <div className="spec-meta-list">
-              <div className="spec-meta-card">
-                <span>Sections</span>
-                <strong>{template.sections} blocks</strong>
+            <div className="spec-kv">
+              <div className="spec-kv-cell">
+                <span>Grid</span>
+                <strong>{template.grid}</strong>
               </div>
-              <div className="spec-meta-card">
-                <span>Updated</span>
+              <div className="spec-kv-cell">
+                <span>Year</span>
                 <strong>{template.updated}</strong>
               </div>
             </div>
@@ -204,7 +193,7 @@ export function TemplateViewer({
                         />
                         {color}
                       </span>
-                      {isCopied ? <CheckIcon size={14} /> : <CopyIcon size={13} />}
+                      {isCopied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
                     </button>
                   )
                 })}
@@ -212,7 +201,7 @@ export function TemplateViewer({
             </div>
 
             <div className="spec-block">
-              <h3>Style Notes</h3>
+              <h3>Rules</h3>
               <ul className="spec-notes">
                 {template.styleNotes.map((note) => (
                   <li key={note}>{note}</li>
@@ -225,8 +214,8 @@ export function TemplateViewer({
               className="copy-id-btn"
               onClick={() => handleCopy(template.id, 'id')}
             >
-              {copiedKey === 'id' ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
-              {copiedKey === 'id' ? 'Template ID copied' : `Copy ID: ${template.id}`}
+              <span>{copiedKey === 'id' ? 'Copied' : template.id}</span>
+              {copiedKey === 'id' ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
             </button>
           </aside>
         ) : null}
