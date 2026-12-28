@@ -32,8 +32,32 @@ const MINI_FEATURES = [
   },
 ]
 
+const PLANET_SLIDES = [
+  {
+    num: '01',
+    tag: 'Eclipse Brief · Act I',
+    title: 'Solstice Eclipse',
+    body: 'Built along the edge of midnight black and burnt-orange sunrise. Pair quiet typographic contrast with story-driven transitions and outlined telemetry cards.',
+  },
+  {
+    num: '02',
+    tag: 'Orbital Core · Act II',
+    title: 'Calm Execution',
+    body: 'Replace harsh glare with measured amber hierarchy. Every release milestone aligns cleanly alongside live executable terminal logs.',
+  },
+  {
+    num: '03',
+    tag: 'First Dawn · Act III',
+    title: 'Ready for Scale',
+    body: 'Seamless perspective grids, multi-layer parallax peaks, and zero-noise status views that transition gracefully across every screen size.',
+  },
+]
+
 export function SolsticeHorizon() {
   const [offset, setOffset] = useState({ x: 0, y: 0 })
+  const [slideIndex, setSlideIndex] = useState(0)
+
+  const slide = PLANET_SLIDES[slideIndex]
 
   const handleMouseMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -58,30 +82,43 @@ export function SolsticeHorizon() {
           </div>
 
           <nav className="sol-links" aria-label="Solstice navigation">
-            <span>Home</span>
-            <span>About</span>
-            <span>Products</span>
+            <span>Story</span>
+            <span>Engine</span>
+            <span>Telemetry</span>
             <span>Gallery</span>
             <span>Contact</span>
-            <span>Login</span>
           </nav>
+
+          <button type="button" className="sol-nav-btn">
+            Launch
+          </button>
         </header>
 
         <section className="sol-hero">
           <div className="sol-hero-left">
+            <span className="sol-kicker">
+              <span className="sol-kicker-line" aria-hidden="true" />
+              <span>Chapter I · Horizon</span>
+            </span>
+
             <h1 className="sol-title">
               Beyond First
               <br />
-              Horizon
+              <strong>Horizon</strong>
             </h1>
 
             <p className="sol-lead">
-              Cinematic engineering interfaces shaped by deep midnight skies and warm dawn light.
+              Cinematic engineering interfaces shaped by deep midnight skies, layered mountain horizons, and warm sunrise light.
             </p>
 
-            <button type="button" className="sol-pill-amber">
-              More
-            </button>
+            <div className="sol-cta-pair">
+              <button type="button" className="sol-btn-primary">
+                Get Started
+              </button>
+              <button type="button" className="sol-btn-ghost">
+                Explore Story
+              </button>
+            </div>
 
             <div className="sol-mini-grid">
               {MINI_FEATURES.map(({ title, text, Icon }) => (
@@ -96,27 +133,39 @@ export function SolsticeHorizon() {
                 </div>
               ))}
             </div>
-
-            <button type="button" className="sol-btn-started">
-              Get Started
-            </button>
           </div>
 
           <div className="sol-planet-col">
+            <div className="sol-planet-orbit" aria-hidden="true" />
             <div
               className="sol-planet-orb"
               style={{
-                transform: `translate(${offset.x * 0.6}px, ${offset.y * 0.6}px)`,
+                transform: `translate(${offset.x * 0.65}px, ${offset.y * 0.65}px)`,
               }}
             >
-              <h2 className="sol-planet-kicker">Solstice Eclipse</h2>
-              <p className="sol-planet-body">
-                Built along the edge of darkness and burnt-orange sunrise. Pair quiet typographic contrast with story-driven transitions, outlined telemetry cards, and live developer command output.
-              </p>
+              <span className="sol-planet-tag">{slide.tag}</span>
+              <h2 className="sol-planet-kicker">{slide.title}</h2>
+              <p className="sol-planet-body">{slide.body}</p>
+
+              <div className="sol-planet-dots" role="tablist" aria-label="Eclipse story slides">
+                {PLANET_SLIDES.map((item, idx) => (
+                  <button
+                    key={item.num}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === slideIndex}
+                    className={`sol-planet-dot ${idx === slideIndex ? 'is-active' : ''}`}
+                    onClick={() => setSlideIndex(idx)}
+                  >
+                    {item.num}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
+        <span className="sol-scroll-cue" aria-hidden="true">↓ Scroll to explore</span>
         <SolsticeHorizonFloor offset={offset} />
       </div>
 
