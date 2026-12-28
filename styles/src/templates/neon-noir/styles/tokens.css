@@ -1,0 +1,29 @@
+/* Standalone Neon Noir Design Tokens
+ * Copy this folder to reuse these styles in another website.
+ */
+.nnr-page {
+  --nnr-bg: #05030a;
+  --nnr-bg-deep: #030207;
+  --nnr-surface: rgba(16, 10, 29, 0.72);
+  --nnr-surface-hover: rgba(25, 16, 46, 0.86);
+  --nnr-terminal: rgba(10, 7, 19, 0.9);
+  --nnr-ink: #f5f3ff;
+  --nnr-muted: #a69cc2;
+  --nnr-dim: #73688f;
+
+  --nnr-violet-deep: #2e1065;
+  --nnr-violet: #7c3aed;
+  --nnr-purple: #a855f7;
+  --nnr-magenta: #d946ef;
+  --nnr-lavender: #d8b4fe;
+
+  --nnr-border: rgba(168, 85, 247, 0.22);
+  --nnr-border-hover: rgba(216, 180, 254, 0.56);
+  --nnr-glow: 0 0 36px rgba(168, 85, 247, 0.32);
+  --nnr-glow-strong: 0 0 48px rgba(192, 132, 252, 0.44);
+
+  --nnr-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nnr-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --nnr-radius-card: 16px;
+  --nnr-radius-pill: 999px;
+}
