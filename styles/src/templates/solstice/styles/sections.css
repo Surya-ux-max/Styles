@@ -1,25 +1,27 @@
 .sol-sec {
   position: relative;
-  border-top: 1px solid rgba(246, 239, 228, 0.1);
+  border-top: 1px solid rgba(246, 239, 228, 0.09);
   background: var(--sol-bg);
+  overflow: hidden;
 }
 
 .sol-sec-warm {
   background:
-    radial-gradient(ellipse 60% 55% at 85% 20%, rgba(140, 58, 17, 0.24), transparent 68%),
+    radial-gradient(ellipse 56% 52% at 78% 36%, rgba(217, 107, 39, 0.16), transparent 68%),
+    radial-gradient(ellipse 46% 40% at 14% 80%, rgba(140, 58, 17, 0.14), transparent 70%),
     var(--sol-surface-solid);
 }
 
 .sol-sec-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 68px 36px;
+  padding: 76px 46px;
 }
 
 /* Smooth storytelling transition reveal */
 .sol-reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(22px);
   transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -33,26 +35,35 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
   flex-wrap: wrap;
 }
 
 .sol-sec-kicker {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--sol-font-mono);
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--sol-amber);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.sol-sec-kicker::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--sol-orange);
 }
 
 .sol-sec-title {
   margin: 0;
-  font-size: clamp(26px, 3.6vw, 42px);
+  font-size: clamp(28px, 3.6vw, 44px);
   font-weight: 300;
   letter-spacing: -0.025em;
-  line-height: 1.08;
+  line-height: 1.06;
   color: var(--sol-ivory);
 }
 
@@ -66,10 +77,35 @@
   max-width: 44ch;
   font-size: 14.5px;
   font-weight: 300;
+  line-height: 1.6;
   color: var(--sol-ivory-muted);
 }
 
-/* Outlined feature cards */
+/* Chapter summary note beside terminal */
+.sol-chapter-note {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 2px solid var(--sol-orange);
+  background: rgba(217, 107, 39, 0.06);
+  max-width: 44ch;
+}
+
+.sol-chapter-note strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sol-ivory);
+  margin-bottom: 4px;
+}
+
+.sol-chapter-note span {
+  font-size: 12.5px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--sol-ivory-muted);
+}
+
+/* Outlined feature cards with corner crosshair accents */
 .sol-outlined-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -77,32 +113,69 @@
 }
 
 .sol-outlined-card {
-  padding: 24px 20px;
+  position: relative;
+  padding: 26px 22px 22px;
   border-radius: var(--sol-radius-card);
   border: 1px solid var(--sol-border);
-  background: transparent;
+  background: rgba(14, 9, 6, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
   transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
 }
 
+.sol-outlined-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--sol-amber) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
 .sol-outlined-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--sol-border-orange);
-  background: rgba(217, 107, 39, 0.06);
-  box-shadow: 0 20px 44px -22px rgba(217, 107, 39, 0.36);
+  background: rgba(217, 107, 39, 0.07);
+  box-shadow: 0 22px 46px -22px rgba(217, 107, 39, 0.38);
+}
+
+.sol-outlined-card:hover::before {
+  opacity: 1;
+}
+
+.sol-oc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 
 .sol-oc-num {
-  display: block;
   font-family: var(--sol-font-mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
   color: var(--sol-amber);
-  margin-bottom: 18px;
+}
+
+.sol-oc-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 164, 83, 0.38);
+  background: rgba(217, 107, 39, 0.12);
+  color: var(--sol-amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .sol-outlined-card h3 {
-  margin: 0 0 8px;
-  font-size: 16.5px;
+  margin: 0;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.015em;
 }
@@ -111,167 +184,258 @@
   margin: 0;
   font-size: 13px;
   font-weight: 300;
-  line-height: 1.55;
+  line-height: 1.56;
   color: var(--sol-ivory-muted);
+  flex: 1;
 }
 
-/* Narrative timeline spine */
+.sol-oc-spec {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(246, 239, 228, 0.08);
+  font-family: var(--sol-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sol-ivory-dim);
+}
+
+/* Interactive storytelling timeline */
+.sol-story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 36px;
+  align-items: start;
+}
+
 .sol-story-track {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0;
-  border-left: 1px solid rgba(217, 107, 39, 0.35);
-  margin-left: 10px;
-  padding-left: 32px;
+  border-left: 1px solid rgba(246, 239, 228, 0.16);
+  margin-left: 8px;
+  padding-left: 28px;
 }
 
-.sol-story-act {
+.sol-story-act-btn {
   position: relative;
-  padding: 0 0 38px;
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) 150px;
-  gap: 24px;
-  align-items: baseline;
-  border-bottom: 1px solid rgba(246, 239, 228, 0.08);
-  margin-bottom: 28px;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(246, 239, 228, 0.09);
+  padding: 20px 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: opacity 0.2s ease;
 }
 
-.sol-story-act:last-child {
+.sol-story-act-btn:last-child {
   border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
 }
 
-.sol-story-act::before {
+.sol-story-act-btn::before {
   content: '';
   position: absolute;
-  left: -37px;
-  top: 6px;
+  left: -33px;
+  top: 26px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--sol-bg);
-  border: 2px solid var(--sol-orange);
-  box-shadow: 0 0 12px rgba(217, 107, 39, 0.7);
+  border: 1.5px solid rgba(246, 239, 228, 0.36);
+  transition: all 0.22s ease;
+}
+
+.sol-story-act-btn.is-active::before {
+  background: var(--sol-amber);
+  border-color: var(--sol-amber);
+  box-shadow: 0 0 14px rgba(245, 164, 83, 0.9);
+}
+
+.sol-act-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
 }
 
 .sol-act-tag {
   font-family: var(--sol-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--sol-amber);
 }
 
-.sol-act-copy h3 {
-  margin: 0 0 6px;
-  font-size: 21px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-
-.sol-act-copy p {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--sol-ivory-muted);
-  max-width: 56ch;
-}
-
 .sol-act-stat {
   font-family: var(--sol-font-mono);
-  font-size: 11.5px;
-  text-align: right;
+  font-size: 10.5px;
   color: var(--sol-ivory-dim);
 }
 
-/* Planetary horizon divider & closing CTA */
-.sol-closing {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: 76px 24px 82px;
-  background:
-    radial-gradient(ellipse 52% 65% at 50% 108%, rgba(217, 107, 39, 0.34) 0%, rgba(140, 58, 17, 0.18) 38%, transparent 72%),
-    var(--sol-bg);
+.sol-story-act-btn h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--sol-ivory-muted);
+  transition: color 0.2s ease;
 }
 
-.sol-closing-ring {
-  position: absolute;
-  left: 50%;
-  bottom: -180px;
-  transform: translateX(-50%);
-  width: min(680px, 110%);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  border: 1px solid rgba(245, 164, 83, 0.38);
-  box-shadow: 0 0 70px rgba(217, 107, 39, 0.32), inset 0 24px 48px rgba(217, 107, 39, 0.18);
-  pointer-events: none;
+.sol-story-act-btn.is-active h3,
+.sol-story-act-btn:hover h3 {
+  color: var(--sol-ivory);
 }
 
-.sol-closing-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.sol-closing-inner h2 {
-  margin: 0 0 14px;
-  font-size: clamp(28px, 4vw, 44px);
+.sol-story-act-btn p {
+  margin: 0;
+  font-size: 13.5px;
   font-weight: 300;
-  letter-spacing: -0.025em;
+  line-height: 1.58;
+  color: var(--sol-ivory-dim);
 }
 
-.sol-closing-inner p {
-  margin: 0 0 28px;
-  font-size: 15px;
-  font-weight: 300;
+.sol-story-act-btn.is-active p {
   color: var(--sol-ivory-muted);
 }
 
-.sol-waitlist {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.sol-waitlist input {
-  min-width: 240px;
-  padding: 12px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--sol-border);
-  background: rgba(7, 6, 6, 0.72);
-  color: var(--sol-ivory);
-  font-family: var(--sol-font-mono);
-  font-size: 12px;
-}
-
-.sol-waitlist-done {
-  display: inline-block;
-  padding: 10px 18px;
-  border-radius: 999px;
+/* Active story detail card */
+.sol-act-spotlight {
   border: 1px solid var(--sol-border-orange);
-  background: rgba(217, 107, 39, 0.14);
+  border-radius: var(--sol-radius-card);
+  padding: 28px 26px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(217, 107, 39, 0.18), transparent 60%),
+    rgba(12, 8, 5, 0.85);
+  box-shadow: 0 24px 52px -24px rgba(217, 107, 39, 0.35);
+}
+
+.sol-spot-code {
+  display: block;
+  font-family: var(--sol-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sol-amber);
+  margin-bottom: 12px;
+}
+
+.sol-act-spotlight h3 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.sol-act-spotlight p {
+  margin: 0 0 22px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--sol-ivory-muted);
+}
+
+.sol-spot-specs {
+  border-top: 1px solid rgba(246, 239, 228, 0.12);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--sol-font-mono);
+  font-size: 11px;
+  color: var(--sol-ivory-dim);
+}
+
+.sol-spot-specs strong {
+  color: var(--sol-amber);
+  font-weight: 500;
+}
+
+/* Telemetry toggle deck */
+.sol-tel-tabs {
+  display: inline-flex;
+  border: 1px solid var(--sol-border);
+  border-radius: 999px;
+  padding: 3px;
+  background: rgba(12, 8, 5, 0.72);
+}
+
+.sol-tel-tab {
+  border: none;
+  background: transparent;
+  color: var(--sol-ivory-dim);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--sol-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sol-tel-tab.is-active {
+  background: var(--sol-orange);
+  color: #0b0704;
+  font-weight: 600;
+}
+
+.sol-region-bars {
+  border: 1px solid var(--sol-border);
+  border-radius: var(--sol-radius-card);
+  padding: 26px 28px;
+  background: rgba(14, 9, 6, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sol-region-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 84px;
+  gap: 18px;
+  align-items: center;
+}
+
+.sol-region-name {
   font-family: var(--sol-font-mono);
   font-size: 12px;
+  color: var(--sol-ivory);
+}
+
+.sol-region-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(246, 239, 228, 0.08);
+  overflow: hidden;
+}
+
+.sol-region-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8c3a11 0%, #d96b27 56%, #ffd78a 100%);
+  transition: width 0.45s ease;
+}
+
+.sol-region-val {
+  font-family: var(--sol-font-mono);
+  font-size: 12px;
+  text-align: right;
   color: var(--sol-amber);
 }
 
-/* Telemetry spec strip */
 .sol-specs-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--sol-border);
-  border-bottom: 1px solid var(--sol-border);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--sol-border);
+  border-radius: var(--sol-radius-card);
+  background: rgba(14, 9, 6, 0.52);
 }
 
 .sol-spec-cell {
-  padding: 26px 24px;
-  border-right: 1px solid rgba(246, 239, 228, 0.12);
+  padding: 28px 24px;
+  border-right: 1px solid rgba(246, 239, 228, 0.1);
 }
 
 .sol-spec-cell:last-child {
@@ -284,7 +448,7 @@
   font-weight: 300;
   letter-spacing: -0.03em;
   color: var(--sol-amber);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .sol-spec-cell span {
@@ -295,34 +459,138 @@
   color: var(--sol-ivory-dim);
 }
 
-@container (max-width: 820px) {
+/* Planetary horizon closing CTA */
+.sol-closing {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 88px 24px 96px;
+  border-top: 1px solid rgba(246, 239, 228, 0.09);
+  background:
+    radial-gradient(ellipse 52% 68% at 50% 108%, rgba(217, 107, 39, 0.36) 0%, rgba(140, 58, 17, 0.18) 38%, transparent 72%),
+    var(--sol-bg);
+}
+
+.sol-closing-ring {
+  position: absolute;
+  left: 50%;
+  bottom: -200px;
+  transform: translateX(-50%);
+  width: min(720px, 114%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 164, 83, 0.42);
+  box-shadow: 0 0 80px rgba(217, 107, 39, 0.36), inset 0 28px 56px rgba(217, 107, 39, 0.18);
+  pointer-events: none;
+}
+
+.sol-closing-orbit {
+  position: absolute;
+  left: 50%;
+  bottom: -46px;
+  transform: translateX(-50%) rotate(-8deg);
+  width: min(860px, 125%);
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 164, 83, 0.18);
+  pointer-events: none;
+}
+
+.sol-closing-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.sol-closing-inner h2 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+
+.sol-closing-inner h2 strong {
+  font-weight: 600;
+  color: var(--sol-amber);
+}
+
+.sol-closing-inner p {
+  margin: 0 0 30px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--sol-ivory-muted);
+}
+
+.sol-waitlist {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 239, 228, 0.22);
+  background: rgba(9, 6, 4, 0.78);
+  backdrop-filter: blur(12px);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.sol-waitlist input {
+  min-width: 220px;
+  border: none;
+  background: transparent;
+  color: var(--sol-ivory);
+  font-family: var(--sol-font-mono);
+  font-size: 12px;
+  outline: none;
+}
+
+.sol-waitlist-done {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--sol-border-orange);
+  background: rgba(217, 107, 39, 0.14);
+  font-family: var(--sol-font-mono);
+  font-size: 12px;
+  color: var(--sol-amber);
+}
+
+@container (max-width: 900px) {
   .sol-sec-inner {
-    padding: 44px 20px;
+    padding: 46px 20px;
   }
-  .sol-outlined-grid {
+  .sol-outlined-grid,
+  .sol-specs-strip {
     grid-template-columns: 1fr 1fr;
   }
-  .sol-story-act {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .sol-act-stat {
-    text-align: left;
-  }
-  .sol-specs-strip {
+  .sol-story-layout {
     grid-template-columns: 1fr;
   }
   .sol-spec-cell {
     border-right: none;
-    border-bottom: 1px solid rgba(246, 239, 228, 0.12);
+    border-bottom: 1px solid rgba(246, 239, 228, 0.1);
   }
-  .sol-spec-cell:last-child {
-    border-bottom: none;
+  .sol-region-row {
+    grid-template-columns: 120px 1fr 64px;
+    gap: 10px;
   }
 }
 
-@container (max-width: 480px) {
-  .sol-outlined-grid {
+@container (max-width: 520px) {
+  .sol-outlined-grid,
+  .sol-specs-strip {
     grid-template-columns: 1fr;
+  }
+  .sol-waitlist {
+    border-radius: 16px;
+    padding: 10px;
+    justify-content: center;
+  }
+  .sol-waitlist input {
+    min-width: 0;
+    width: 100%;
+    text-align: center;
   }
 }

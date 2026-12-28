@@ -7,6 +7,8 @@ const CHAPTERS = [
     num: 'I',
     label: 'Ignition',
     code: 'ACT-01',
+    noteTitle: 'Calibrate the environment',
+    noteBody: 'Initialize burnt-orange atmospheric tokens and encrypted edge shards before the first build runs.',
     command: 'solstice init --horizon dawn',
     status: 'Environment ready · midnight-01',
     output: [
@@ -20,6 +22,8 @@ const CHAPTERS = [
     num: 'II',
     label: 'Eclipse',
     code: 'ACT-02',
+    noteTitle: 'Align telemetry with narrative',
+    noteBody: 'Pin immutable release hashes so latency curves and release prose remain synchronized across teams.',
     command: 'solstice align --orbit steady',
     status: 'Trajectory locked · 0% drift',
     output: [
@@ -33,6 +37,8 @@ const CHAPTERS = [
     num: 'III',
     label: 'Sunrise',
     code: 'ACT-03',
+    noteTitle: 'Promote into daylight',
+    noteBody: 'Switch global routing pointers atomically with instant rollback windows across every edge hub.',
     command: 'solstice promote production',
     status: 'Published · horizon.solstice.dev',
     output: [
@@ -46,51 +52,85 @@ const CHAPTERS = [
 const FEATURES = [
   {
     num: '01',
+    symbol: '◎',
     title: 'Zero-Noise Telemetry',
-    text: 'Minimal outlined streams that surface critical latency shifts without dashboard glare.',
+    text: 'Minimal outlined streams that surface critical latency shifts without harsh dashboard glare.',
+    spec: 'p95 < 29ms',
   },
   {
     num: '02',
+    symbol: '◐',
     title: 'Atmospheric Depth',
-    text: 'Layered obsidian silhouettes and burnt-orange dawn lighting calibrated for night focus.',
+    text: 'Layered obsidian silhouettes and burnt-orange dawn lighting calibrated for extended night focus.',
+    spec: 'AAA contrast',
   },
   {
     num: '03',
+    symbol: '›_',
     title: 'Scriptable Storytelling',
-    text: 'Guide developers through release notes chapter by chapter with live CLI transitions.',
+    text: 'Guide developers through release notes chapter by chapter paired with live CLI transitions.',
+    spec: '3-act flow',
   },
   {
     num: '04',
+    symbol: '◇',
     title: 'Immutable Snapshots',
-    text: 'Every launch state captures exact logs, timing curves, and rollback pointers.',
+    text: 'Every launch state captures exact logs, timing curves, and cryptographic rollback pointers.',
+    spec: 'SHA-256 lock',
   },
 ]
 
 const STORY_ACTS = [
   {
     tag: 'Act I · Dusk',
-    title: 'A quiet workspace built after sundown',
-    text: 'Born from late-night incident debugging, Solstice replaces sterile white walls with warm amber contrast and calm horizontal sightlines.',
+    title: 'Built after sundown',
+    text: 'Born from late-night incident debugging, replacing sterile white walls with calm burnt-orange hierarchy.',
     stat: '01 / Genesis',
+    spotTitle: 'Why dark amber works better at night',
+    spotBody: 'Warm burnt-orange highlights reduce eye fatigue while keeping critical deployment signals instantly readable without neon saturation.',
+    spotMeta: 'Palette contrast: 14.2 : 1',
   },
   {
     tag: 'Act II · Eclipse',
-    title: 'Alignment between prose and terminal',
-    text: 'Instead of scattering documentation across tabs, every engineering milestone pairs plain narrative directly alongside live executable output.',
+    title: 'Prose paired with terminal',
+    text: 'Every engineering milestone sits right beside executable CLI output instead of hiding across separate docs.',
     stat: '02 / Alignment',
+    spotTitle: 'Executable narratives shorten onboarding',
+    spotBody: 'New engineers replay real release sequences chapter by chapter before touching a single production route.',
+    spotMeta: 'Onboarding delta: −42% time',
   },
   {
     tag: 'Act III · Horizon',
-    title: 'Scales across teams without noise',
-    text: 'Outlined cards, disciplined typography, and subtle scroll reveals keep complex release pages legible from wide monitors down to mobile.',
+    title: 'Scale without visual clutter',
+    text: 'Outlined cards, hairline dividers, and scroll-reveal pacing hold clarity from widescreen displays to phones.',
     stat: '03 / Elevation',
+    spotTitle: 'Consistent rhythm across every breakpoint',
+    spotBody: 'CSS container queries reflow the entire mountain horizon, terminal, and narrative spine without breaking alignment.',
+    spotMeta: 'Layout tracks: 100% responsive',
+  },
+  {
+    tag: 'Act IV · Sunrise',
+    title: 'Ship with quiet confidence',
+    text: 'Atomic global promotions let teams deploy frequently while preserving instant rollback safety nets.',
+    stat: '04 / Dawn',
+    spotTitle: 'Zero-downtime horizon cutovers',
+    spotBody: 'Traffic pointers switch simultaneously across eight active zones with continuous health verification.',
+    spotMeta: 'Rollback speed: < 380ms',
   },
 ]
 
+const REGIONS = [
+  { name: 'Frankfurt · eu-central', val: '11ms', pct: '92%' },
+  { name: 'Virginia · us-east', val: '14ms', pct: '84%' },
+  { name: 'Tokyo · ap-northeast', val: '17ms', pct: '76%' },
+  { name: 'Singapore · ap-south', val: '19ms', pct: '70%' },
+]
+
 const SPECS = [
-  { value: '12ms', label: 'Global edge hop' },
+  { value: '12ms', label: 'Median edge hop' },
   { value: '99.99%', label: 'Launch uptime SLA' },
-  { value: '4 Acts', label: 'Narrative pacing' },
+  { value: '0', label: 'Cold starts / 24h' },
+  { value: '380ms', label: 'Atomic rollback' },
 ]
 
 function RevealBlock({ children, className = '' }) {
@@ -130,10 +170,13 @@ function RevealBlock({ children, className = '' }) {
 export function SolsticeSections() {
   const [chapterIndex, setChapterIndex] = useState(0)
   const [runKey, setRunKey] = useState(0)
+  const [activeAct, setActiveAct] = useState(0)
+  const [telMode, setTelMode] = useState('regions')
   const [email, setEmail] = useState('')
   const [joined, setJoined] = useState(false)
 
   const chapter = CHAPTERS[chapterIndex]
+  const actSpot = STORY_ACTS[activeAct]
 
   const selectChapter = (idx) => {
     setChapterIndex(idx)
@@ -174,6 +217,11 @@ export function SolsticeSections() {
                   </button>
                 ))}
               </div>
+
+              <div className="sol-chapter-note" role="status" aria-live="polite">
+                <strong>{chapter.noteTitle}</strong>
+                <span>{chapter.noteBody}</span>
+              </div>
             </div>
 
             <SolsticeTerminal
@@ -206,9 +254,13 @@ export function SolsticeSections() {
             <div className="sol-outlined-grid">
               {FEATURES.map((item) => (
                 <article className="sol-outlined-card" key={item.num}>
-                  <span className="sol-oc-num">{item.num}</span>
+                  <div className="sol-oc-top">
+                    <span className="sol-oc-num">{item.num}</span>
+                    <span className="sol-oc-icon" aria-hidden="true">{item.symbol}</span>
+                  </div>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
+                  <span className="sol-oc-spec">{item.spec}</span>
                 </article>
               ))}
             </div>
@@ -216,7 +268,7 @@ export function SolsticeSections() {
         </div>
       </section>
 
-      <section className="sol-sec sol-sec-warm" aria-label="Storytelling narrative timeline">
+      <section className="sol-sec sol-sec-warm" aria-label="Interactive narrative timeline">
         <div className="sol-sec-inner">
           <RevealBlock>
             <div className="sol-sec-head">
@@ -227,48 +279,112 @@ export function SolsticeSections() {
                 </h2>
               </div>
               <p className="sol-sec-sub">
-                Smooth transitions pace the reader from quiet discovery down to deployment confidence.
+                Select any act along the timeline to inspect the reasoning behind each stage.
               </p>
             </div>
           </RevealBlock>
 
-          <div className="sol-story-track">
-            {STORY_ACTS.map((act) => (
-              <RevealBlock key={act.tag}>
-                <article className="sol-story-act">
-                  <span className="sol-act-tag">{act.tag}</span>
-                  <div className="sol-act-copy">
-                    <h3>{act.title}</h3>
-                    <p>{act.text}</p>
+          <RevealBlock className="sol-story-layout">
+            <div className="sol-story-track" role="tablist" aria-label="Story acts">
+              {STORY_ACTS.map((act, idx) => (
+                <button
+                  key={act.tag}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeAct === idx}
+                  className={`sol-story-act-btn ${activeAct === idx ? 'is-active' : ''}`}
+                  onClick={() => setActiveAct(idx)}
+                >
+                  <div className="sol-act-row-top">
+                    <span className="sol-act-tag">{act.tag}</span>
+                    <span className="sol-act-stat">{act.stat}</span>
                   </div>
-                  <span className="sol-act-stat">{act.stat}</span>
-                </article>
-              </RevealBlock>
-            ))}
-          </div>
+                  <h3>{act.title}</h3>
+                  <p>{act.text}</p>
+                </button>
+              ))}
+            </div>
+
+            <aside className="sol-act-spotlight" aria-live="polite">
+              <span className="sol-spot-code">{actSpot.tag}</span>
+              <h3>{actSpot.spotTitle}</h3>
+              <p>{actSpot.spotBody}</p>
+              <div className="sol-spot-specs">
+                <span>Highlight</span>
+                <strong>{actSpot.spotMeta}</strong>
+              </div>
+            </aside>
+          </RevealBlock>
         </div>
       </section>
 
-      <section className="sol-sec" aria-label="Performance envelope">
+      <section className="sol-sec" aria-label="Performance telemetry">
         <div className="sol-sec-inner">
           <RevealBlock>
-            <div className="sol-specs-strip">
-              {SPECS.map((spec) => (
-                <div className="sol-spec-cell" key={spec.label}>
-                  <strong>{spec.value}</strong>
-                  <span>{spec.label}</span>
-                </div>
-              ))}
+            <div className="sol-sec-head">
+              <div>
+                <span className="sol-sec-kicker">Telemetry Envelope</span>
+                <h2 className="sol-sec-title">
+                  Measured across <strong>every</strong> horizon.
+                </h2>
+              </div>
+
+              <div className="sol-tel-tabs" role="tablist" aria-label="Telemetry view">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={telMode === 'regions'}
+                  className={`sol-tel-tab ${telMode === 'regions' ? 'is-active' : ''}`}
+                  onClick={() => setTelMode('regions')}
+                >
+                  Edge Regions
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={telMode === 'metrics'}
+                  className={`sol-tel-tab ${telMode === 'metrics' ? 'is-active' : ''}`}
+                  onClick={() => setTelMode('metrics')}
+                >
+                  Key Metrics
+                </button>
+              </div>
             </div>
+
+            {telMode === 'regions' ? (
+              <div className="sol-region-bars">
+                {REGIONS.map((region) => (
+                  <div className="sol-region-row" key={region.name}>
+                    <span className="sol-region-name">{region.name}</span>
+                    <div className="sol-region-track">
+                      <div className="sol-region-fill" style={{ width: region.pct }} />
+                    </div>
+                    <span className="sol-region-val">{region.val}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="sol-specs-strip">
+                {SPECS.map((spec) => (
+                  <div className="sol-spec-cell" key={spec.label}>
+                    <strong>{spec.value}</strong>
+                    <span>{spec.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </RevealBlock>
         </div>
       </section>
 
       <section className="sol-closing" aria-label="Early access dispatch">
         <div className="sol-closing-ring" aria-hidden="true" />
+        <div className="sol-closing-orbit" aria-hidden="true" />
         <RevealBlock className="sol-closing-inner">
-          <span className="sol-sec-kicker">Next Sunrise</span>
-          <h2>Enter the next release window.</h2>
+          <span className="sol-sec-kicker">Next Sunrise · v2.0</span>
+          <h2>
+            Enter the next <strong>release</strong> window.
+          </h2>
           <p>
             Receive early builds, migration notes, and design token updates as Solstice approaches general availability.
           </p>
