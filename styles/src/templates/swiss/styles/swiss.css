@@ -1,14 +1,9 @@
+@import './tokens.css';
+
 .sws-page {
-  --sws-bg: #ffffff;
-  --sws-surface: #f5f5f3;
-  --sws-ink: #0a0a0a;
-  --sws-muted: #525250;
-  --sws-line: #0a0a0a;
-  --sws-line-soft: #d6d6d2;
-  --sws-red: #e10600;
   background: var(--sws-bg);
   color: var(--sws-ink);
-  font-family: var(--font-sans);
+  font-family: var(--sws-font-sans);
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -20,7 +15,7 @@
   align-items: center;
   padding: 18px 36px;
   border-bottom: 1px solid var(--sws-line);
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -69,7 +64,7 @@
 }
 
 .sws-kicker {
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -124,7 +119,7 @@
   align-items: flex-end;
   justify-content: flex-end;
   padding: 12px;
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   color: var(--sws-muted);
 }
@@ -151,7 +146,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -162,7 +157,7 @@
   padding: 14px 36px;
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -187,7 +182,7 @@
 }
 
 .sws-num {
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   color: var(--sws-red);
   font-weight: 500;
@@ -216,7 +211,7 @@
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 18px;
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -237,19 +232,19 @@
 }
 
 .sws-row-idx {
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   color: var(--sws-muted);
 }
 
 .sws-row-spec {
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11.5px;
   color: var(--sws-muted);
 }
 
 .sws-row-role {
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   text-transform: uppercase;
   text-align: right;
@@ -275,7 +270,7 @@
 }
 
 .sws-sample-mono {
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -287,7 +282,7 @@
   padding: 18px 36px;
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
+  font-family: var(--sws-font-mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;

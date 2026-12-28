@@ -1,4 +1,4 @@
-import './swiss.css'
+import './styles/swiss.css'
 
 const PILLARS = [
   {

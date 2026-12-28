@@ -10,7 +10,7 @@ import {
   VellumMarkIcon,
   WaveIcon,
 } from './EditorialIcons.jsx'
-import './editorial.css'
+import './styles/editorial.css'
 
 const STATS = [
   { value: '18', label: 'Published Issues' },

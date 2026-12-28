@@ -7,7 +7,7 @@ import {
   LayersIcon,
   TerminalIcon,
 } from './FuturisticIcons.jsx'
-import './futuristic.css'
+import './styles/futuristic.css'
 
 const CAPABILITIES = [
   {

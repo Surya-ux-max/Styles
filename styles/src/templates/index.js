@@ -1,6 +1,6 @@
-import { SwissMinimalism } from './swiss/SwissMinimalism.jsx'
-import { DarkFuturistic } from './futuristic/DarkFuturistic.jsx'
-import { EditorialLive } from './editorial/EditorialLive.jsx'
+import { SwissMinimalism } from './swiss/index.js'
+import { DarkFuturistic } from './futuristic/index.js'
+import { EditorialLive } from './editorial/index.js'
 
 export const TEMPLATE_COMPONENTS = {
   'swiss-minimalism': SwissMinimalism,
