@@ -3,6 +3,7 @@ import { DarkFuturistic } from './futuristic/index.js'
 import { EditorialLive } from './editorial/index.js'
 import { NeonNoir } from './neon-noir/index.js'
 import { AuroraGlass } from './aurora-glass/index.js'
+import { SolsticeHorizon } from './solstice/index.js'
 
 export const TEMPLATE_COMPONENTS = {
   'swiss-minimalism': SwissMinimalism,
@@ -10,4 +11,5 @@ export const TEMPLATE_COMPONENTS = {
   'editorial-live': EditorialLive,
   'neon-noir': NeonNoir,
   'aurora-glass': AuroraGlass,
+  'solstice-cinema': SolsticeHorizon,
 }

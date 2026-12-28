@@ -1,0 +1,25 @@
+/* Standalone Solstice Horizon Design Tokens
+ * Copy this folder to reuse these styles in another website.
+ */
+.sol-page {
+  --sol-bg: #070606;
+  --sol-bg-deep: #040303;
+  --sol-surface: rgba(16, 11, 8, 0.56);
+  --sol-surface-solid: #0f0a07;
+  --sol-ivory: #f6efe4;
+  --sol-ivory-muted: rgba(246, 239, 228, 0.68);
+  --sol-ivory-dim: rgba(246, 239, 228, 0.44);
+
+  --sol-orange: #d96b27;
+  --sol-amber: #f5a453;
+  --sol-ember: #8c3a11;
+
+  --sol-border: rgba(246, 239, 228, 0.16);
+  --sol-border-orange: rgba(217, 107, 39, 0.5);
+  --sol-glow: 0 0 44px -10px rgba(217, 107, 39, 0.45);
+
+  --sol-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sol-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --sol-radius: 8px;
+  --sol-radius-card: 12px;
+}
