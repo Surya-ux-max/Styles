@@ -14,84 +14,152 @@
 }
 
 .slt-center-title {
-  margin: 0 auto 44px;
-  max-width: 22ch;
+  margin: 0 auto 48px;
+  max-width: 28ch;
   text-align: center;
-  font-size: clamp(30px, 4.2vw, 48px);
+  font-size: clamp(32px, 4.4vw, 52px);
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
   color: var(--slt-ink);
+}
+
+.slt-context-section {
+  position: relative;
+  overflow: hidden;
 }
 
 .slt-context-stage {
   position: relative;
-  max-width: 820px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 18px 24px 36px;
+  padding: 12px 24px 56px;
   display: flex;
   justify-content: center;
 }
 
-/* Central Company HQ card */
+.slt-context-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Central Company HQ card with soft bottom fade into white canvas */
 .slt-hq-card {
   position: relative;
   z-index: 2;
-  width: min(440px, 100%);
+  width: min(468px, 100%);
   background: #ffffff;
-  border: 1px solid var(--slt-line);
-  border-radius: 16px;
-  box-shadow: var(--slt-shadow-lg);
+  border: 1px solid rgba(25, 25, 24, 0.09);
+  border-bottom: none;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 24px 64px -26px rgba(25, 25, 24, 0.2), 0 4px 14px -4px rgba(25, 25, 24, 0.05);
   overflow: hidden;
 }
 
+.slt-hq-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 112px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.88) 58%, #ffffff 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
 .slt-hq-cover {
-  height: 118px;
+  height: 146px;
+  position: relative;
   background:
-    radial-gradient(circle at 22% 40%, #ff6b35 0%, transparent 44%),
-    radial-gradient(circle at 72% 35%, #f4f1ea 0%, transparent 42%),
-    linear-gradient(125deg, #0f766e 0%, #155e75 45%, #166534 100%);
+    radial-gradient(circle at 18% 72%, #ff5a1f 0%, transparent 32%),
+    radial-gradient(circle at 68% 12%, #ff4d00 0%, transparent 28%),
+    radial-gradient(ellipse 32% 18% at 32% 48%, rgba(255, 255, 255, 0.72) 0%, transparent 72%),
+    radial-gradient(ellipse 26% 16% at 54% 66%, rgba(255, 248, 224, 0.65) 0%, transparent 72%),
+    radial-gradient(ellipse 28% 18% at 82% 44%, rgba(255, 240, 200, 0.58) 0%, transparent 70%),
+    radial-gradient(circle at 46% 32%, #2c8c67 0%, transparent 45%),
+    linear-gradient(125deg, #0d544c 0%, #166552 38%, #0f4c43 68%, #073832 100%);
 }
 
 .slt-hq-body {
-  padding: 20px 22px 24px;
+  padding: 24px 26px 56px;
 }
 
 .slt-hq-title {
-  margin: 0 0 14px;
-  font-size: 24px;
+  margin: 0 0 18px;
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.slt-hq-title-icon {
+  color: #166552;
+  display: inline-flex;
+}
+
+.slt-hq-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .slt-hq-tabs {
   display: inline-flex;
-  gap: 6px;
-  margin-bottom: 16px;
+  align-items: center;
+  gap: 4px;
 }
 
 .slt-hq-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--slt-muted);
   border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 12px;
+  padding: 5px 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.slt-hq-tab:hover {
+  color: var(--slt-ink);
+  background: var(--slt-paper);
 }
 
 .slt-hq-tab.is-active {
-  background: var(--slt-paper);
+  background: #f0eee9;
   border-color: var(--slt-line);
   color: var(--slt-ink);
 }
 
+.slt-hq-filter {
+  color: var(--slt-dim);
+  display: inline-flex;
+}
+
+.slt-task-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--slt-dim);
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--slt-line);
+  font-weight: 500;
+}
+
 .slt-task-list {
-  border-top: 1px solid var(--slt-line);
+  display: flex;
+  flex-direction: column;
 }
 
 .slt-task-item {
@@ -99,94 +167,171 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--slt-line);
-  font-size: 12.5px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1efe9;
+  font-size: 13px;
+  color: #37352f;
 }
 
-.slt-task-item:last-child {
-  border-bottom: none;
+.slt-task-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slt-task-doc-dot {
+  color: #a8a49b;
+  font-size: 12px;
 }
 
 .slt-status-tag {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 5px;
   white-space: nowrap;
 }
 
-.slt-status-tag.is-green { background: #e7f6ec; color: #166534; }
-.slt-status-tag.is-amber { background: #fef3c7; color: #92400e; }
-.slt-status-tag.is-gray { background: #f1f0ec; color: #5d5b56; }
+.slt-status-tag.is-green { background: #e8f5ee; color: #166534; }
+.slt-status-tag.is-amber { background: #fef3dc; color: #9a5b13; }
+.slt-status-tag.is-gray { background: #f2f1ed; color: #6e6b64; }
 
-/* Orbiting colorful tool/agent chips */
+/* Orbiting interactive app/agent badges */
 .slt-orbit-badge {
   position: absolute;
   z-index: 1;
-  width: 56px;
-  height: 56px;
-  border-radius: 15px;
+  width: 62px;
+  height: 62px;
+  border-radius: 17px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 12px;
   letter-spacing: -0.02em;
-  box-shadow: var(--slt-shadow-md);
-  border: 1px solid rgba(25, 25, 24, 0.08);
-  animation: sltFloat 6s ease-in-out infinite;
+  box-shadow: 0 14px 32px -12px rgba(25, 25, 24, 0.22), 0 2px 6px rgba(25, 25, 24, 0.06);
+  border: 1px solid rgba(25, 25, 24, 0.07);
+  cursor: pointer;
+  padding: 0;
+  animation: sltFloat 6.2s ease-in-out infinite;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.slt-context-stage.is-paused .slt-orbit-badge {
+  animation-play-state: paused;
+}
+
+.slt-orbit-badge:hover,
+.slt-orbit-badge.is-active {
+  z-index: 4;
+  border-color: var(--slt-ink);
+  box-shadow: 0 18px 36px -10px rgba(25, 25, 24, 0.34), 0 0 0 3px rgba(25, 25, 24, 0.08);
 }
 
 @keyframes sltFloat {
   0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
-  50% { transform: translateY(-7px) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--rot, 0deg)); }
 }
 
-.slt-ob-1 { top: 44px; left: 72px; background: #ffffff; color: #2563eb; border-radius: 50%; --rot: -6deg; }
-.slt-ob-2 { top: 142px; left: 32px; background: #e06c45; color: #ffffff; border-radius: 50%; --rot: 4deg; animation-delay: -1.5s; }
-.slt-ob-3 { bottom: 92px; left: 54px; background: #ffffff; color: #191918; border-radius: 50%; --rot: -3deg; animation-delay: -3s; }
-.slt-ob-4 { top: 38px; right: 78px; background: #2563eb; color: #ffffff; --rot: 7deg; animation-delay: -0.8s; }
-.slt-ob-5 { top: 132px; right: 34px; background: #141414; color: #fbcfe8; --rot: -5deg; animation-delay: -2.2s; }
-.slt-ob-6 { bottom: 108px; right: 56px; background: #4a90e2; color: #ffffff; --rot: 6deg; animation-delay: -3.6s; }
+/* Left AI model cluster */
+.slt-ob-1 { top: 88px; left: 108px; background: #ffffff; border-radius: 50%; --rot: -6deg; }
+.slt-ob-2 { top: 204px; left: 48px; background: #d97757; color: #ffffff; border-radius: 50%; --rot: 5deg; animation-delay: -1.4s; }
+.slt-ob-3 { top: 324px; left: 74px; background: #ffffff; color: #191918; border-radius: 50%; --rot: -4deg; animation-delay: -2.8s; }
 
-/* Floating comment bubbles overlapping the card */
+/* Right workspace tool cluster — top badge peeks from behind Acme HQ edge */
+.slt-ob-4 { top: 64px; left: calc(50% + 206px); background: #0061d5; color: #ffffff; --rot: 9deg; animation-delay: -0.9s; }
+.slt-ob-5 { top: 186px; right: 76px; background: #141416; color: #f9a8d4; --rot: -5deg; animation-delay: -2.1s; }
+.slt-ob-6 { top: 312px; right: 102px; background: #5b8def; color: #ffffff; --rot: 8deg; animation-delay: -3.5s; }
+
+/* Overlapping comment bubbles positioned just like the reference */
 .slt-bubble {
   position: absolute;
-  z-index: 3;
-  max-width: 260px;
-  padding: 13px 15px;
-  border-radius: 12px;
-  box-shadow: var(--slt-shadow-md);
-  font-size: 12px;
-  line-height: 1.48;
+  z-index: 5;
+  padding: 15px 18px;
+  border-radius: 13px;
+  box-shadow: 0 22px 46px -18px rgba(25, 25, 24, 0.24), 0 2px 8px rgba(25, 25, 24, 0.05);
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
 .slt-bubble-human {
-  right: 12px;
-  bottom: 84px;
+  width: 268px;
+  right: 112px;
+  bottom: 124px;
   background: #f5f4f0;
-  border: 1px solid var(--slt-line-strong);
+  border: 1px solid #e6e3dc;
   color: var(--slt-ink);
 }
 
 .slt-bubble-agent {
-  left: 16px;
-  bottom: 10px;
+  width: 300px;
+  left: 118px;
+  bottom: 20px;
   background: #ffffff;
-  border: 1px solid var(--slt-line);
-  color: var(--slt-muted);
+  border: 1px solid #e6e3dc;
+  color: #46443f;
   font-family: var(--slt-font-mono);
   font-size: 11px;
+  line-height: 1.62;
 }
 
-.slt-bubble strong {
-  display: block;
+.slt-bubble-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--slt-font-sans);
   font-size: 12px;
   font-weight: 700;
   color: var(--slt-ink);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+}
+
+.slt-bubble-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #191918;
+  color: #ffffff;
+  font-size: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slt-bubble-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: var(--slt-font-mono);
+  font-size: 10px;
+  color: var(--slt-blue);
+  background: var(--slt-blue-soft);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* Iconic bottom-right motion pause toggle */
+.slt-pause-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 18px;
+  z-index: 6;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--slt-line);
+  background: #f5f4f0;
+  color: var(--slt-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.slt-pause-btn:hover {
+  border-color: var(--slt-ink);
+  background: #ffffff;
 }
 
 /* Section 3: Iconic Colorful Teamspace Carousel Deck (Image 4) */
@@ -218,15 +363,6 @@
 
 .slt-deck-scroll::-webkit-scrollbar {
   display: none;
-}
-
-.slt-context-connectors {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .slt-deck-frame {
