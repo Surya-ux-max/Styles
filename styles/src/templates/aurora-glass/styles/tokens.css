@@ -1,0 +1,28 @@
+/* Standalone Aurora Glass Design Tokens
+ * Copy this folder to reuse these styles in another website.
+ */
+.aur-page {
+  --aur-bg: #f8f7fc;
+  --aur-bg-soft: #f0edfb;
+  --aur-glass: rgba(255, 255, 255, 0.72);
+  --aur-glass-strong: rgba(255, 255, 255, 0.88);
+  --aur-ink: #17142b;
+  --aur-muted: #5a5578;
+  --aur-dim: #7f799e;
+
+  --aur-lavender: #c4b5fd;
+  --aur-violet: #7c3aed;
+  --aur-violet-soft: #ede9fe;
+  --aur-ice: #bae6fd;
+  --aur-ice-soft: #e0f2fe;
+
+  --aur-border: rgba(124, 58, 237, 0.14);
+  --aur-border-light: rgba(255, 255, 255, 0.85);
+  --aur-shadow-soft: 0 18px 44px -20px rgba(76, 48, 140, 0.22), 0 4px 12px -4px rgba(76, 48, 140, 0.08);
+  --aur-glow-btn: 0 12px 28px -8px rgba(124, 58, 237, 0.55);
+
+  --aur-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --aur-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --aur-radius-card: 18px;
+  --aur-radius-pill: 999px;
+}
