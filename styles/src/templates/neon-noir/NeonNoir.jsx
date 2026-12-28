@@ -8,6 +8,7 @@ import {
   ShieldIcon,
   SparkleIcon,
 } from './NeonIcons.jsx'
+import { NeonSections } from './sections/NeonSections.jsx'
 import './styles/neon-noir.css'
 
 const FEATURES = [
@@ -116,6 +117,8 @@ export function NeonNoir() {
           </div>
         </section>
       </div>
+
+      <NeonSections />
 
       <footer className="nnr-foot">
         <div className="nnr-foot-inner">

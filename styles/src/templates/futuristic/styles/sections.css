@@ -1,0 +1,284 @@
+.fut-sec {
+  position: relative;
+  z-index: 3;
+  background: var(--fut-bg-deep);
+  border-top: 1px solid var(--fut-border);
+}
+
+.fut-sec-alt {
+  background: radial-gradient(ellipse 65% 50% at 50% 0%, rgba(160, 178, 255, 0.08), transparent 65%), var(--fut-bg);
+}
+
+.fut-sec-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 58px 36px;
+}
+
+.fut-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.fut-sec-kicker {
+  display: block;
+  font-family: var(--fut-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fut-glow);
+  margin-bottom: 10px;
+}
+
+.fut-sec-title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.fut-sec-sub {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 14px;
+  color: var(--fut-muted);
+}
+
+/* Architecture pipeline */
+.fut-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fut-stage-card {
+  position: relative;
+  background: var(--fut-card);
+  border: 1px solid var(--fut-border);
+  border-radius: var(--fut-radius-card);
+  padding: 24px;
+}
+
+.fut-stage-step {
+  font-family: var(--fut-font-mono);
+  font-size: 11px;
+  color: var(--fut-glow);
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.fut-stage-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.fut-stage-card p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--fut-muted);
+}
+
+.fut-stage-tag {
+  font-family: var(--fut-font-mono);
+  font-size: 10.5px;
+  color: var(--fut-dim);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--fut-border);
+  display: inline-block;
+}
+
+/* Interactive benchmark console */
+.fut-bench-tabs {
+  display: inline-flex;
+  border: 1px solid var(--fut-border);
+  border-radius: 999px;
+  padding: 3px;
+  background: rgba(8, 10, 18, 0.72);
+}
+
+.fut-bench-tab {
+  border: none;
+  background: transparent;
+  color: var(--fut-muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--fut-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.fut-bench-tab.is-active {
+  background: #f4f6fb;
+  color: #06080f;
+}
+
+.fut-bench-panel {
+  border: 1px solid var(--fut-border);
+  border-radius: var(--fut-radius-card);
+  background: var(--fut-card);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fut-bench-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 90px;
+  gap: 18px;
+  align-items: center;
+}
+
+.fut-bench-label {
+  font-family: var(--fut-font-mono);
+  font-size: 12px;
+  color: var(--fut-ink);
+}
+
+.fut-bench-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.fut-bench-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(160, 178, 255, 0.5), #f4f6fb);
+  transition: width 0.35s ease;
+}
+
+.fut-bench-val {
+  font-family: var(--fut-font-mono);
+  font-size: 12px;
+  text-align: right;
+  color: var(--fut-glow);
+}
+
+/* Access plans */
+.fut-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fut-tier {
+  background: var(--fut-card);
+  border: 1px solid var(--fut-border);
+  border-radius: var(--fut-radius-card);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fut-tier.is-highlight {
+  border-color: rgba(207, 217, 255, 0.55);
+  box-shadow: 0 0 42px -16px rgba(186, 200, 255, 0.4);
+  background: linear-gradient(180deg, rgba(24, 30, 50, 0.86) 0%, rgba(11, 14, 24, 0.9) 100%);
+}
+
+.fut-tier-name {
+  font-family: var(--fut-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fut-glow);
+}
+
+.fut-tier-price {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.fut-tier-price small {
+  font-size: 13px;
+  color: var(--fut-dim);
+  margin-left: 4px;
+}
+
+.fut-tier-list {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--fut-border);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--fut-muted);
+  flex: 1;
+}
+
+/* FAQ accordion */
+.fut-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fut-faq-item {
+  border: 1px solid var(--fut-border);
+  border-radius: 12px;
+  background: var(--fut-card);
+  overflow: hidden;
+}
+
+.fut-faq-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  color: var(--fut-ink);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fut-faq-plus {
+  font-family: var(--fut-font-mono);
+  color: var(--fut-glow);
+  font-size: 16px;
+}
+
+.fut-faq-body {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--fut-muted);
+  max-width: 72ch;
+}
+
+@container (max-width: 720px) {
+  .fut-sec-inner {
+    padding: 36px 20px;
+  }
+  .fut-pipeline,
+  .fut-tiers {
+    grid-template-columns: 1fr;
+  }
+  .fut-bench-row {
+    grid-template-columns: 110px 1fr 72px;
+    gap: 10px;
+  }
+}

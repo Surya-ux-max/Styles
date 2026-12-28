@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './sections.css';
 
 .edl-page {
   background: var(--edl-bg);

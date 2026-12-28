@@ -1,3 +1,4 @@
+import { SwissSections } from './sections/SwissSections.jsx'
 import './styles/swiss.css'
 
 const PILLARS = [
@@ -124,6 +125,8 @@ export function SwissMinimalism() {
           </div>
         ))}
       </section>
+
+      <SwissSections />
 
       <footer className="sws-foot">
         <span>Swiss Minimalism · Specimen 01</span>

@@ -10,6 +10,7 @@ import {
   VellumMarkIcon,
   WaveIcon,
 } from './EditorialIcons.jsx'
+import { EditorialSections } from './sections/EditorialSections.jsx'
 import './styles/editorial.css'
 
 const STATS = [
@@ -243,6 +244,8 @@ export function EditorialLive() {
           <span className="edl-section-spec">Section A-1 · Scale 1:20</span>
         </div>
       </section>
+
+      <EditorialSections />
 
       <footer className="edl-foot">
         <div className="edl-foot-inner">

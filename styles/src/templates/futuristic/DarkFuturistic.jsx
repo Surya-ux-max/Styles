@@ -7,6 +7,7 @@ import {
   LayersIcon,
   TerminalIcon,
 } from './FuturisticIcons.jsx'
+import { FuturisticSections } from './sections/FuturisticSections.jsx'
 import './styles/futuristic.css'
 
 const CAPABILITIES = [
@@ -130,6 +131,8 @@ export function DarkFuturistic() {
           ))}
         </div>
       </section>
+
+      <FuturisticSections />
 
       <footer className="fut-foot">
         <div className="fut-foot-inner">
