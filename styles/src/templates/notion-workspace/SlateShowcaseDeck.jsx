@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 const WORKSPACES = [
   {
@@ -47,6 +47,8 @@ const WORKSPACES = [
 
 export function SlateShowcaseDeck() {
   const railRef = useRef(null)
+  const [pickedName, setPickedName] = useState(WORKSPACES[0].name)
+  const picked = WORKSPACES.find((w) => w.name === pickedName) ?? WORKSPACES[0]
 
   const scrollRail = (direction) => {
     const node = railRef.current
@@ -67,64 +69,78 @@ export function SlateShowcaseDeck() {
         </button>
       </div>
 
-      <div className="slt-deck-scroll" ref={railRef}>
-        {WORKSPACES.map((team) => (
-          <article
-            className="slt-team-card"
-            key={team.name}
-            style={{ background: team.bg }}
-          >
-            <div className="slt-team-brand">{team.name}</div>
-            <div className="slt-mini-sidebar">
-              <div className="slt-ms-search">Search or ask</div>
+      <div className="slt-deck-frame">
+        <div className="slt-deck-scroll" ref={railRef}>
+          {WORKSPACES.map((team) => {
+            const isPicked = team.name === pickedName
+            return (
+              <button
+                type="button"
+                className={`slt-team-card ${isPicked ? 'is-picked' : ''}`}
+                key={team.name}
+                style={{ background: team.bg }}
+                onClick={() => setPickedName(team.name)}
+                aria-pressed={isPicked}
+              >
+                <div className="slt-team-brand">{team.name}</div>
+                <div className="slt-mini-sidebar">
+                  <div className="slt-ms-search">Search or ask</div>
 
-              <div className="slt-ms-group">
-                <span className="slt-ms-heading">Favorites</span>
-                {team.favorites.map((item) => (
-                  <span className="slt-ms-row" key={item}>
-                    <span
-                      className="slt-ms-dot"
-                      style={{ backgroundColor: team.dot }}
-                    />
-                    {item}
-                  </span>
-                ))}
-              </div>
+                  <div className="slt-ms-group">
+                    <span className="slt-ms-heading">Favorites</span>
+                    {team.favorites.map((item) => (
+                      <span className="slt-ms-row" key={item}>
+                        <span
+                          className="slt-ms-dot"
+                          style={{ backgroundColor: team.dot }}
+                        />
+                        {item}
+                      </span>
+                    ))}
+                  </div>
 
-              <div className="slt-ms-group">
-                <span className="slt-ms-heading">Agents</span>
-                {team.agents.map((item) => (
-                  <span className="slt-ms-row" key={item}>
-                    <span
-                      className="slt-ms-dot"
-                      style={{ backgroundColor: '#a8a29e' }}
-                    />
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
+                  <div className="slt-ms-group">
+                    <span className="slt-ms-heading">Agents</span>
+                    {team.agents.map((item) => (
+                      <span className="slt-ms-row" key={item}>
+                        <span
+                          className="slt-ms-dot"
+                          style={{ backgroundColor: '#a8a29e' }}
+                        />
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
-      <div className="slt-deck-arrows">
-        <button
-          type="button"
-          className="slt-arrow-btn"
-          onClick={() => scrollRail(-1)}
-          aria-label="Scroll workspaces left"
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          className="slt-arrow-btn"
-          onClick={() => scrollRail(1)}
-          aria-label="Scroll workspaces right"
-        >
-          →
-        </button>
+      <div className="slt-deck-bar">
+        <span className="slt-deck-picked" role="status" aria-live="polite">
+          Selected: <strong>{picked.name}</strong> · {picked.favorites.length} favorites · {picked.agents.length} agents
+        </span>
+
+        <div className="slt-deck-arrows" style={{ marginTop: 0 }}>
+          <button
+            type="button"
+            className="slt-arrow-btn"
+            onClick={() => scrollRail(-1)}
+            aria-label="Scroll workspaces left"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            className="slt-arrow-btn"
+            onClick={() => scrollRail(1)}
+            aria-label="Scroll workspaces right"
+          >
+            →
+          </button>
+        </div>
       </div>
     </section>
   )

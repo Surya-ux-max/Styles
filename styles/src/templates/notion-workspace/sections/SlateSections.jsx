@@ -1,22 +1,37 @@
 import { useState } from 'react'
 import { SlateShowcaseDeck } from '../SlateShowcaseDeck.jsx'
 
-const HQ_TABS = {
-  GTM: [
-    { name: 'Launch press brief', status: 'Done', tone: 'is-green' },
-    { name: 'Partner deck updates', status: 'Merge', tone: 'is-amber' },
-    { name: 'Customer webinar outline', status: 'Queued', tone: 'is-gray' },
-  ],
-  EPD: [
-    { name: 'Fix mobile sidebar scroll', status: 'Done', tone: 'is-green' },
-    { name: 'Ship whiteboard blocks', status: 'Merge', tone: 'is-amber' },
-    { name: 'Audit token contrast', status: 'Queued', tone: 'is-gray' },
-  ],
-  CX: [
-    { name: 'Refresh onboarding guide', status: 'Done', tone: 'is-green' },
-    { name: 'Summarize Q4 feedback', status: 'Merge', tone: 'is-amber' },
-    { name: 'Update SLA handbook', status: 'Queued', tone: 'is-gray' },
-  ],
+const HQ_DATA = {
+  GTM: {
+    humanName: 'Jordan · Growth',
+    humanText: 'Check the partner press brief and confirm launch webinar slots for Tuesday.',
+    agentText: 'Synced 3 campaign docs in GTM and attached final approved headlines.',
+    tasks: [
+      { name: 'Launch press brief', status: 'Done', tone: 'is-green' },
+      { name: 'Partner deck updates', status: 'Merge', tone: 'is-amber' },
+      { name: 'Customer webinar outline', status: 'Queued', tone: 'is-gray' },
+    ],
+  },
+  EPD: {
+    humanName: 'Maya · Product',
+    humanText: 'Review the bug triage notes and prioritize homepage polish for Friday.',
+    agentText: 'Updated 3 tickets in EPD to Merge and drafted release notes from spec.',
+    tasks: [
+      { name: 'Fix mobile sidebar scroll', status: 'Done', tone: 'is-green' },
+      { name: 'Ship whiteboard blocks', status: 'Merge', tone: 'is-amber' },
+      { name: 'Audit token contrast', status: 'Queued', tone: 'is-gray' },
+    ],
+  },
+  CX: {
+    humanName: 'Elena · Support',
+    humanText: 'Pull top recurring onboarding questions into the refreshed customer guide.',
+    agentText: 'Clustered 42 tickets in CX and suggested 2 new help center callouts.',
+    tasks: [
+      { name: 'Refresh onboarding guide', status: 'Done', tone: 'is-green' },
+      { name: 'Summarize Q4 feedback', status: 'Merge', tone: 'is-amber' },
+      { name: 'Update SLA handbook', status: 'Queued', tone: 'is-gray' },
+    ],
+  },
 }
 
 const PLAYGROUND = [
@@ -66,37 +81,38 @@ const PLAYGROUND = [
   },
 ]
 
-const PLANS = [
-  {
-    name: 'Free',
-    price: '$0',
-    unit: 'seat',
-    items: ['Collaborative blocks & docs', 'Up to 10 guest invites', 'Basic page history'],
-    cta: 'Get Slate Free',
-  },
-  {
-    name: 'Business',
-    price: '$15',
-    unit: 'seat / mo',
-    featured: true,
-    items: ['Unlimited teamspaces & wikis', 'Workspace-aware AI agents', 'Verified pages & analytics'],
-    cta: 'Try Business',
-  },
-  {
-    name: 'Enterprise',
-    price: 'Custom',
-    unit: 'annual',
-    items: ['SAML SSO & audit logs', 'Zero data retention controls', 'Dedicated success lead'],
-    cta: 'Request Demo',
-  },
-]
-
 export function SlateSections() {
   const [hqTab, setHqTab] = useState('EPD')
   const [playId, setPlayId] = useState('docs')
+  const [billing, setBilling] = useState('annual')
 
-  const hqTasks = HQ_TABS[hqTab]
+  const hq = HQ_DATA[hqTab]
   const playItem = PLAYGROUND.find((item) => item.id === playId) ?? PLAYGROUND[0]
+
+  const plans = [
+    {
+      name: 'Free',
+      price: '$0',
+      unit: 'seat',
+      items: ['Collaborative blocks & docs', 'Up to 10 guest invites', 'Basic page history'],
+      cta: 'Get Slate Free',
+    },
+    {
+      name: 'Business',
+      price: billing === 'annual' ? '$12' : '$15',
+      unit: 'seat / mo',
+      featured: true,
+      items: ['Unlimited teamspaces & wikis', 'Workspace-aware AI agents', 'Verified pages & analytics'],
+      cta: 'Try Business',
+    },
+    {
+      name: 'Enterprise',
+      price: 'Custom',
+      unit: 'annual',
+      items: ['SAML SSO & audit logs', 'Zero data retention controls', 'Dedicated success lead'],
+      cta: 'Request Demo',
+    },
+  ]
 
   return (
     <>
@@ -106,12 +122,31 @@ export function SlateSections() {
         </h2>
 
         <div className="slt-context-stage">
+          <svg className="slt-context-connectors" viewBox="0 0 820 420" fill="none" aria-hidden="true">
+            <path d="M100 72 Q220 96 290 150" stroke="#D5D2CB" strokeWidth="1.2" strokeDasharray="4 5" />
+            <path d="M62 170 Q180 185 260 215" stroke="#D5D2CB" strokeWidth="1.2" strokeDasharray="4 5" />
+            <path d="M715 66 Q610 100 540 150" stroke="#D5D2CB" strokeWidth="1.2" strokeDasharray="4 5" />
+            <path d="M758 162 Q640 180 560 210" stroke="#D5D2CB" strokeWidth="1.2" strokeDasharray="4 5" />
+          </svg>
+
           <span className="slt-orbit-badge slt-ob-1" aria-hidden="true">✦</span>
           <span className="slt-orbit-badge slt-ob-2" aria-hidden="true">✳</span>
           <span className="slt-orbit-badge slt-ob-3" aria-hidden="true">⌘</span>
-          <span className="slt-orbit-badge slt-ob-4" aria-hidden="true">box</span>
-          <span className="slt-orbit-badge slt-ob-5" aria-hidden="true">HEX</span>
-          <span className="slt-orbit-badge slt-ob-6" aria-hidden="true">A</span>
+          <span className="slt-orbit-badge slt-ob-4" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+              <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+            </svg>
+          </span>
+          <span className="slt-orbit-badge slt-ob-5" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+              <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3" />
+            </svg>
+          </span>
+          <span className="slt-orbit-badge slt-ob-6" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+              <path d="M4 19 12 5l8 14M8 14h8" />
+            </svg>
+          </span>
 
           <div className="slt-hq-card">
             <div className="slt-hq-cover" aria-hidden="true" />
@@ -119,7 +154,7 @@ export function SlateSections() {
               <h3 className="slt-hq-title">⌂ Acme HQ</h3>
 
               <div className="slt-hq-tabs" role="tablist" aria-label="Team context">
-                {Object.keys(HQ_TABS).map((tab) => (
+                {Object.keys(HQ_DATA).map((tab) => (
                   <button
                     key={tab}
                     type="button"
@@ -134,7 +169,7 @@ export function SlateSections() {
               </div>
 
               <div className="slt-task-list">
-                {hqTasks.map((task) => (
+                {hq.tasks.map((task) => (
                   <div className="slt-task-item" key={task.name}>
                     <span>{task.name}</span>
                     <span className={`slt-status-tag ${task.tone}`}>
@@ -146,14 +181,14 @@ export function SlateSections() {
             </div>
           </div>
 
-          <div className="slt-bubble slt-bubble-human">
-            <strong>Maya · Product</strong>
-            Review the bug triage notes and prioritize homepage polish for Friday.
+          <div className="slt-bubble slt-bubble-human" role="status" aria-live="polite">
+            <strong>{hq.humanName}</strong>
+            {hq.humanText}
           </div>
 
-          <div className="slt-bubble slt-bubble-agent">
+          <div className="slt-bubble slt-bubble-agent" role="status" aria-live="polite">
             <strong>Ops Agent</strong>
-            Updated 3 tickets in {hqTab} to Merge and drafted release notes from spec.
+            {hq.agentText}
           </div>
         </div>
       </section>
@@ -207,8 +242,27 @@ export function SlateSections() {
           Simple plans for calm teams.
         </h2>
 
+        <div className="slt-bill-wrap">
+          <div className="slt-bill-toggle" role="group" aria-label="Billing interval">
+            <button
+              type="button"
+              className={`slt-bill-btn ${billing === 'monthly' ? 'is-active' : ''}`}
+              onClick={() => setBilling('monthly')}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              className={`slt-bill-btn ${billing === 'annual' ? 'is-active' : ''}`}
+              onClick={() => setBilling('annual')}
+            >
+              Annual (−20%)
+            </button>
+          </div>
+        </div>
+
         <div className="slt-plans">
-          {PLANS.map((plan) => (
+          {plans.map((plan) => (
             <article
               key={plan.name}
               className={`slt-plan ${plan.featured ? 'is-featured' : ''}`}

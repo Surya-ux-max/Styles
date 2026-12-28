@@ -12,6 +12,7 @@ import './styles/slate.css'
 const DOC_PAGES = [
   {
     id: 'home',
+    icon: '⌂',
     label: 'Scaling plans',
     crumb: 'Company Wiki / Q4 Goals',
     coverClass: '',
@@ -19,15 +20,16 @@ const DOC_PAGES = [
     summary:
       'Align product, design, and engineering around one calm brief that both teammates and AI agents reference.',
     tasks: [
-      { id: 't1', text: 'Finalize Q4 guiding principles', done: true },
-      { id: 't2', text: 'Link engineering milestones to roadmap', done: false },
-      { id: 't3', text: 'Publish launch checklist for review', done: false },
+      { id: 't1', text: 'Finalize Q4 guiding principles' },
+      { id: 't2', text: 'Link engineering milestones to roadmap' },
+      { id: 't3', text: 'Publish launch checklist for review' },
     ],
     prompt: 'Summarize our Q4 guiding principles across Engineering, Product, and Design.',
-    reply: 'Drafted a 3-section brief pulling 4 active specs, highlighting 2 launch dependencies.',
+    reply: 'Drafted a 3-section brief pulling active specs and launch dependencies.',
   },
   {
     id: 'roadmap',
+    icon: '◈',
     label: 'Product roadmap',
     crumb: 'Teamspace / Roadmap',
     coverClass: 'is-roadmap',
@@ -35,15 +37,16 @@ const DOC_PAGES = [
     summary:
       'Living index of upcoming bets, owner notes, and verified target windows synced directly from standups.',
     tasks: [
-      { id: 'r1', text: 'Ship block-level comments v2', done: true },
-      { id: 'r2', text: 'Open agent SDK beta to teams', done: true },
-      { id: 'r3', text: 'Optimize offline desktop sync', done: false },
+      { id: 'r1', text: 'Ship block-level comments v2' },
+      { id: 'r2', text: 'Open agent SDK beta to teams' },
+      { id: 'r3', text: 'Optimize offline desktop sync' },
     ],
     prompt: 'List every milestone currently marked ready for customer beta.',
-    reply: '2 milestones ready: Block Comments v2 and Agent SDK Beta (zero open blockers).',
+    reply: '2 milestones ready: Block Comments v2 and Agent SDK Beta (zero blockers).',
   },
   {
     id: 'notes',
+    icon: '✎',
     label: 'Weekly notes',
     crumb: 'Meetings / Leadership',
     coverClass: 'is-notes',
@@ -51,19 +54,27 @@ const DOC_PAGES = [
     summary:
       'Concise decisions, open questions, and next owners captured cleanly so nothing gets buried in chat.',
     tasks: [
-      { id: 'n1', text: 'Share updated hiring rubric', done: false },
-      { id: 'n2', text: 'Approve customer handbook refresh', done: true },
-      { id: 'n3', text: 'Confirm Q1 offsite schedule', done: false },
+      { id: 'n1', text: 'Share updated hiring rubric' },
+      { id: 'n2', text: 'Approve customer handbook refresh' },
+      { id: 'n3', text: 'Confirm Q1 offsite schedule' },
     ],
     prompt: 'Extract action items and assign owners from today’s sync notes.',
-    reply: 'Captured 3 action items with due dates and linked the hiring rubric doc.',
+    reply: 'Captured action items with due dates and linked the hiring rubric doc.',
   },
 ]
 
 const TRUST = ['Kestrel', 'Northstar', 'Verve', 'Linearity', 'Mono Press']
+const FOOTER_COLS = [
+  { heading: 'Product', links: ['Docs & Wikis', 'Projects', 'Slate AI', 'Enterprise'] },
+  { heading: 'Solutions', links: ['Product Teams', 'Engineering', 'Design Ops', 'Startups'] },
+  { heading: 'Resources', links: ['Templates', 'Guides', 'API Reference', 'Community'] },
+  { heading: 'Company', links: ['About', 'Careers', 'Security', 'Contact'] },
+]
 
 export function SlateWorkspace() {
   const [pageId, setPageId] = useState('home')
+  const [customTasks, setCustomTasks] = useState({})
+  const [draftTask, setDraftTask] = useState('')
   const [checkedMap, setCheckedMap] = useState({
     t1: true,
     r1: true,
@@ -72,9 +83,23 @@ export function SlateWorkspace() {
   })
 
   const activePage = DOC_PAGES.find((p) => p.id === pageId) ?? DOC_PAGES[0]
+  const pageTasks = [...activePage.tasks, ...(customTasks[pageId] ?? [])]
+  const doneCount = pageTasks.filter((t) => checkedMap[t.id]).length
 
   const toggleTask = (taskId) => {
     setCheckedMap((prev) => ({ ...prev, [taskId]: !prev[taskId] }))
+  }
+
+  const handleAddTask = (event) => {
+    event.preventDefault()
+    const text = draftTask.trim()
+    if (!text) return
+    const id = `${pageId}-custom-${Date.now()}`
+    setCustomTasks((prev) => ({
+      ...prev,
+      [pageId]: [...(prev[pageId] ?? []), { id, text }],
+    }))
+    setDraftTask('')
   }
 
   return (
@@ -100,7 +125,20 @@ export function SlateWorkspace() {
 
       <section className="slt-hero">
         <h1 className="slt-hero-title">
-          A shared brain for your team and agents.
+          A{' '}
+          <span className="slt-hand-underline">
+            shared brain
+            <svg viewBox="0 0 280 18" fill="none" aria-hidden="true">
+              <path
+                d="M4 12C68 3 196 2 276 11"
+                stroke="#2383E2"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                opacity="0.72"
+              />
+            </svg>
+          </span>{' '}
+          for your team and agents.
         </h1>
 
         <p className="slt-hero-sub">
@@ -143,14 +181,21 @@ export function SlateWorkspace() {
               <div className="slt-doc-area">
                 <div className="slt-doc-top">
                   <span>{activePage.crumb}</span>
-                  <span>Share · ★</span>
+                  <div className="slt-avatars" aria-label="Active collaborators">
+                    <span className="slt-avatar" style={{ background: '#2563eb' }}>M</span>
+                    <span className="slt-avatar" style={{ background: '#d97706' }}>A</span>
+                    <span className="slt-avatar" style={{ background: '#059669' }}>K</span>
+                  </div>
                 </div>
                 <div className={`slt-doc-cover ${activePage.coverClass}`} aria-hidden="true" />
                 <div className="slt-doc-content">
+                  <div className="slt-doc-icon-badge" aria-hidden="true">
+                    {activePage.icon}
+                  </div>
                   <h3>{activePage.title}</h3>
                   <p>{activePage.summary}</p>
                   <div className="slt-check-list">
-                    {activePage.tasks.map((task) => {
+                    {pageTasks.map((task) => {
                       const isDone = Boolean(checkedMap[task.id])
                       return (
                         <button
@@ -167,6 +212,17 @@ export function SlateWorkspace() {
                       )
                     })}
                   </div>
+
+                  <form className="slt-add-task" onSubmit={handleAddTask}>
+                    <input
+                      type="text"
+                      placeholder="+ Add a block task…"
+                      value={draftTask}
+                      onChange={(event) => setDraftTask(event.target.value)}
+                      aria-label="Add a checklist item"
+                    />
+                    <button type="submit">Add</button>
+                  </form>
                 </div>
               </div>
             </div>
@@ -188,7 +244,9 @@ export function SlateWorkspace() {
               <div className="slt-agent-body">
                 <div className="slt-prompt-bubble">{activePage.prompt}</div>
                 <div className="slt-agent-reply">
-                  <strong>Workspace context synced</strong>
+                  <strong>
+                    Synced · {doneCount}/{pageTasks.length} completed
+                  </strong>
                   {activePage.reply}
                 </div>
                 <div className="slt-prompt-chips">
@@ -219,6 +277,22 @@ export function SlateWorkspace() {
       <SlateSections />
 
       <footer className="slt-foot">
+        <div className="slt-foot-grid">
+          <div className="slt-foot-brand">
+            <SlateLogoMark size={28} />
+            <span>The calm modular workspace for docs, wikis, and team agents.</span>
+          </div>
+          {FOOTER_COLS.map((col) => (
+            <div className="slt-foot-col" key={col.heading}>
+              <h4>{col.heading}</h4>
+              <ul>
+                {col.links.map((link) => (
+                  <li key={link}>{link}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
         <div className="slt-foot-inner">
           <span>Slate Workspace · Notion-Inspired Theme</span>
           <span>Paper White · Warm Stone · Charcoal Ink</span>
