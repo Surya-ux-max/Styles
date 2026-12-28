@@ -1,0 +1,26 @@
+/* Standalone Slate (Notion-Inspired) Design Tokens
+ * Copy this folder to reuse these styles in another website.
+ */
+.slt-page {
+  --slt-bg: #ffffff;
+  --slt-paper: #f7f6f3;
+  --slt-paper-hover: #efefeb;
+  --slt-ink: #191918;
+  --slt-muted: #5d5b56;
+  --slt-dim: #8c8982;
+  --slt-line: #e9e7e2;
+  --slt-line-strong: #d5d2cb;
+  --slt-blue: #2383e2;
+  --slt-blue-soft: #eef5fc;
+
+  --slt-shadow-sm: 0 2px 8px rgba(25, 25, 24, 0.05);
+  --slt-shadow-md: 0 18px 42px -18px rgba(25, 25, 24, 0.16), 0 4px 12px -4px rgba(25, 25, 24, 0.06);
+  --slt-shadow-lg: 0 32px 68px -24px rgba(25, 25, 24, 0.24);
+
+  --slt-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --slt-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --slt-radius-sm: 8px;
+  --slt-radius-md: 12px;
+  --slt-radius-lg: 18px;
+  --slt-radius-pill: 999px;
+}
